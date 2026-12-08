@@ -85,7 +85,15 @@ nav ul a{text-decoration:none;padding:10px 0;opacity:.75}nav ul a:hover{opacity:
 <style>
 .wash{position:fixed;inset:0;z-index:-1;pointer-events:none;background-color:var(--paper)}
 #projects{--fg:#191917;--ac:#17808C}
-.proj .txt,.proj .dots{transition:color .45s ease}
+.proj .txt,.proj .k-webshow .shot{cursor:pointer}
+.win .bar .dots{margin:0 0 0 auto;gap:5px;display:flex}
+.win .bar .dots b{cursor:pointer;width:clamp(5px,.6vw,8px);height:clamp(5px,.6vw,8px);border-radius:50%;background:#B9B2A8;transition:background .3s}
+.win .bar .dots b.on{background:#5E5850}
+.k-webshow .shot{position:relative}
+.k-webshow .shot img{position:absolute;inset:0;opacity:0;transform:translateX(6%);transition:opacity .6s ease,transform .7s var(--ease)}
+.k-webshow .shot img.on{opacity:1;transform:none}
+.k-webshow .shot img.off{opacity:0;transform:translateX(-6%)}
+.dots{transition:color .45s ease}
 .txt .kicker{transition:color .45s ease}
 .proj{color:var(--fg);padding-block:clamp(88px,11vw,150px)}
 .proj .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,6vw,80px);align-items:center}
@@ -102,7 +110,8 @@ nav ul a{text-decoration:none;padding:10px 0;opacity:.75}nav ul a:hover{opacity:
 .stage.on .pc{opacity:1;transform:none}
 .stage.on .pc:nth-child(2){transition-delay:.12s}.stage.on .pc:nth-child(3){transition-delay:.24s}
 .pc>img{width:100%;height:auto}
-.pc:hover{filter:brightness(1.03)}
+.pc:hover{filter:brightness(1.03);z-index:20}
+.k-webshow .shot,.k-phone .screen{cursor:zoom-in}
 .k-flat>img{border-radius:3px;box-shadow:0 1px 3px rgba(0,0,0,.12),0 22px 36px -18px rgba(0,0,0,.5)}
 .k-photo>img{border-radius:12px;box-shadow:0 24px 40px -22px rgba(0,0,0,.6)}
 .k-inset>img{border:5px solid #fff;border-radius:4px;box-shadow:0 22px 36px -12px rgba(0,0,0,.55)}
@@ -210,6 +219,12 @@ footer a{text-decoration:none}footer a:hover{color:var(--ink)}
 .lb{position:fixed;inset:0;background:rgba(15,15,14,.92);z-index:100;display:flex;align-items:center;justify-content:center;padding:4vw;opacity:0;pointer-events:none;transition:opacity .3s}
 .lb.open{opacity:1;pointer-events:auto;cursor:zoom-out}
 .lb img{max-height:90vh;max-width:100%;border-radius:6px}
+.lb .nav{position:absolute;top:50%;transform:translateY(-50%);width:52px;height:52px;border-radius:50%;background:rgba(255,255,255,.12);font-size:28px;display:none}
+.lb .nav:hover{background:rgba(255,255,255,.24)}
+.lb .prev{left:18px;right:auto}.lb .nxt{right:18px;left:auto;top:50%}
+.lb.multi .nav{display:block}
+.lb .count{position:absolute;bottom:18px;left:0;right:0;text-align:center;color:#fff;font:500 14px var(--body);opacity:.7;display:none}
+.lb.multi .count{display:block}
 .lb button{position:absolute;top:16px;right:20px;width:44px;height:44px;background:none;border:0;color:#fff;font-size:34px;cursor:pointer}
 @media (max-width:860px){
   nav ul{gap:20px;font-size:14px}
@@ -232,7 +247,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--ink)}
   <span>© <span id="yr">2026</span> Ashley Nicole LLC</span>
   <a href="#top">Back to top ↑</a>
 </div></footer>
-<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Enlarged image"><button aria-label="Close">×</button><img alt=""></div>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Enlarged image"><button aria-label="Close">×</button><button class="nav prev" aria-label="Previous">‹</button><button class="nav nxt" aria-label="Next">›</button><img alt=""><div class="count"></div></div>
 
 <script>
 {
@@ -254,13 +269,13 @@ footer a{text-decoration:none}footer a:hover{color:var(--ink)}
     {t:'Salt for Life', c:'Salt Therapy Association · STAcon LIVE 2023', k:'Event program & editorial layout', d:'A 28-page conference program with a photo-collage cover, speaker bios, the full itinerary, membership and education pages, and sponsor spreads, all in one consistent layout system.', g:['Program','Editorial','28 pages'], bg:'#E2F0F4', fg:'#0B3F50', ac:'#1A86A3',
       pcs:[['cut','sta-book.webp',0,0,100,1.98]]},
     {t:'NSU Florida', c:'Autism Institute & ONE NSU', k:'Print collateral', d:'A one-page overview of three early-learning programs at the Autism Institute, plus a save-the-date postcard celebrating the university\'s 60th anniversary.', g:['Flyer','Postcard'], bg:'#E6ECF8', fg:'#1F3A6E', ac:'#2C5FB0',
-      pcs:[['cut','nsu-autism.webp',0,0,40,.781],['flat','nsu-one.jpg',34,24,58,1.501]]},
+      pcs:[['flat','nsu-autism.webp',0,0,40,.772],['flat','nsu-one.jpg',34,24,58,1.501]]},
     {t:'Partner & direct mail', c:'TeleWellnessMD®', k:'Healthcare marketing', d:'Partner one-sheets for chiropractic practices, plus direct-mail and event postcards, all designed with compliance in mind.', g:['One-sheets','Postcards'], bg:'#DDE2EC', fg:'#16264A', ac:'#2D569A',
       pcs:[['cut','twmd-chiro.webp',16,0,64,1.521],['cut','twmd-why-v1.webp',0,28,28,.747],['cut','twmd-why-v2.webp',68,28,28,.749]]},
     {t:'Patient sign-up experience', c:'TeleWellnessMD®', k:'UX & UI design', d:'A step-by-step mobile flow that takes new patients from picking their goals to booking a consultation, plus a printable guide that walks through the same steps.', g:['Mobile screens','User flow','Printed guide'], bg:'#DDEBEE', fg:'#12333C', ac:'#2A7F90',
       pcs:[['flat','twmd-guide-flat.jpg',27,0,48,.773],['phone','',0,4,31]]},
     {t:'Vacation rental booking sites', c:'Smoky Escape Cabins & Sunrise Bay Properties', k:'Web design', d:'Two vacation rental websites with booking search built right into the home page, one in the Smoky Mountains and one on the Gulf Coast.', g:['Websites','Booking search'], bg:'#DDE9DE', fg:'#1D3425', ac:'#3F7A55',
-      pcs:[['web','smoky-site.jpg',0,0,62],['web','sunrise-site.jpg',36,24,60]]},
+      pcs:[['web',['smoky-site.jpg','smoky-2.jpg','smoky-3.jpg'],0,0,62],['web',['sunrise-site.jpg','sunrise-6.jpg','sunrise-5.jpg','sunrise-3.jpg','sunrise-4.jpg'],36,24,60]]},
     {t:'The Genetics Lab', c:'Genetic testing', k:'Healthcare print', d:'A QR direct-mail postcard, a two-sided rack card and a tall infographic that explain medication and genetic testing in a friendly, easy-to-read way.', g:['Postcard','Rack card','Infographic'], bg:'#F0E8D2', fg:'#2B2610', ac:'#0B6A72',
       pcs:[['cut','genetics-rackcard.webp',22,0,50,.938],['cut','genetics-postcards.webp',0,20,30,.656],['flat','genetics-infographic.jpg',70,18,26,.6]]},
     {t:'Sky Consulting', c:'Fuel islands & canopies', k:'Print, paid social & canopy design', d:'Cheerful, mascot-led rack cards, a paid social ad, and a canopy rebrand mockup for a contractor that builds and repairs fuel islands and canopies across the lower 48 states.', g:['Rack cards','Paid social','Canopy design'], bg:'#FFE38A', fg:'#1C2A4E', ac:'#B5520B',
@@ -295,7 +310,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--ink)}
 
   const SCREENS = [1, 2, 3, 4, 5, 6].map(n => `assets/work/phone/s${n}.jpg`);
   /* height of a piece in board units, from its width */
-  const tall = ([kind, , , , w, r]) => kind === 'web' ? w / 1.5 : kind === 'phone' ? w / (497 / 1028) + 4 : kind === 'card' ? w * .45 : w / r;
+  const tall = ([kind, f, , , w, r]) => kind === 'web' ? w / 1.5 : kind === 'phone' ? w / (497 / 1028) + 4 : kind === 'card' ? w * .45 : w / r;
   /* centre each group on the 100 x 80 board and scale it to fill the board evenly */
   const fit = pcs => {
     const L = Math.min(...pcs.map(q => q[2])), T = Math.min(...pcs.map(q => q[3]));
@@ -307,6 +322,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--ink)}
   const piece = ([kind, file, x, y, w], p) => {
     const src = `assets/work/${file}`, alt = esc(p.t);
     const pos = `left:${x.toFixed(2)}%;top:${(y / 80 * 100).toFixed(2)}%;width:${w.toFixed(2)}%`;
+    if (kind === 'web' && Array.isArray(file)) { const fs = file.map(x => 'assets/work/' + x); return `<figure class="pc k-web k-webshow" style="${pos}" data-web><div class="win"><div class="bar"><i></i><i></i><i></i><span class="dots">${fs.map((s, i) => `<b role="button" tabindex="0" aria-label="Show page ${i + 1}"></b>`).join('')}</span></div><div class="shot">${fs.map((s, i) => `<img src="${s}" alt="${alt} website, page ${i + 1} of ${fs.length}">`).join('')}</div></div></figure>`; }
     if (kind === 'web') return `<figure class="pc k-web" style="${pos}" data-full="${src}"><div class="win"><div class="bar"><i></i><i></i><i></i></div><div class="shot"><img src="${src}" alt="${alt} website" loading="lazy"></div></div></figure>`;
     if (kind === 'phone') return `<figure class="pc k-phone" style="${pos}" data-phone><div class="phone"><div class="screen">${SCREENS.map((s, i) => `<img src="${s}" alt="${alt}, screen ${i + 1} of 6">`).join('')}</div></div><div class="dots">${SCREENS.map((s, i) => `<i role="button" tabindex="0" aria-label="Show screen ${i + 1}"></i>`).join('')}</div></figure>`;
     return `<figure class="pc k-${kind}" style="${pos}" data-full="${src}"><img src="${src}" alt="${alt}" loading="lazy"></figure>`;
@@ -358,6 +374,16 @@ document.getElementById('projects').innerHTML = P.map((p, i) => {
   const so = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('on'); so.unobserve(e.target); } }), { threshold: .15 });
   document.querySelectorAll('.stage').forEach(s => so.observe(s));
 
+  /* website slideshows: step through pages on their own; tap the screen or a dot to change */
+  document.querySelectorAll('[data-web]').forEach((wb, q) => {
+    const imgs = [...wb.querySelectorAll('.shot img')], dots = [...wb.querySelectorAll('.dots b')];
+    let n = 0, t;
+    const show = k => { imgs.forEach((im, j) => { im.classList.toggle('on', j === k); im.classList.toggle('off', j === n && j !== k); }); dots.forEach((d, j) => d.classList.toggle('on', j === k)); n = k; };
+    const start = () => { clearInterval(t); t = setInterval(() => show((n + 1) % imgs.length), 3400); };
+    show(0); setTimeout(start, q * 1700);
+    wb.querySelector('.shot').addEventListener('click', () => openLB(imgs.map(i => i.src), n, imgs[0].alt.replace(/, page.*/, '')));
+    dots.forEach((d, k) => { d.addEventListener('click', () => { show(k); start(); }); d.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); show(k); start(); } }); });
+  });
   /* phone: steps through the six screens on its own; tap the phone or a dot to jump */
   document.querySelectorAll('[data-phone]').forEach(ph => {
     const imgs = [...ph.querySelectorAll('.screen img')], dots = [...ph.querySelectorAll('.dots i')];
@@ -365,7 +391,7 @@ document.getElementById('projects').innerHTML = P.map((p, i) => {
     const show = k => { imgs.forEach((im, j) => { im.classList.toggle('on', j === k); im.classList.toggle('off', j === n && j !== k); }); dots.forEach((d, j) => d.classList.toggle('on', j === k)); n = k; };
     const start = () => { clearInterval(timer); if (!reduce) timer = setInterval(() => show((n + 1) % imgs.length), 2200); };
     show(0); start();
-    ph.querySelector('.phone').addEventListener('click', () => { show((n + 1) % imgs.length); start(); });
+    ph.querySelector('.phone').addEventListener('click', () => openLB(imgs.map(i => i.src), n, imgs[0].alt.replace(/, screen.*/, '')));
     dots.forEach((d, k) => { d.addEventListener('click', () => { show(k); start(); }); d.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); show(k); start(); } }); });
   });
 
@@ -384,14 +410,21 @@ document.getElementById('projects').innerHTML = P.map((p, i) => {
   document.querySelectorAll('.rv').forEach(el => io.observe(el));
 
   /* lightbox */
-  const lb = document.getElementById('lb'), lbImg = lb.querySelector('img');
+  const lb = document.getElementById('lb'), lbImg = lb.querySelector('img'), lbCount = lb.querySelector('.count');
+  let set = [], at = 0, setAlt = '';
+  const paint = () => { lbImg.src = set[at]; lbImg.alt = set.length > 1 ? `${setAlt}, ${at + 1} of ${set.length}` : setAlt; lbCount.textContent = `${at + 1} / ${set.length}`; };
+  function openLB(list, i, alt) { set = list; at = i; setAlt = alt || ''; lb.classList.toggle('multi', list.length > 1); paint(); lb.classList.add('open'); }
+  const step = d => { if (set.length < 2) return; at = (at + d + set.length) % set.length; paint(); };
+  lb.querySelector('.prev').addEventListener('click', e => { e.stopPropagation(); step(-1); });
+  lb.querySelector('.nxt').addEventListener('click', e => { e.stopPropagation(); step(1); });
+  lbImg.addEventListener('click', e => { if (set.length > 1) { e.stopPropagation(); step(1); } });
   document.addEventListener('click', e => {
     const f = e.target.closest('[data-full]'); if (!f) return;
-    lbImg.src = f.dataset.full; lbImg.alt = (f.querySelector('img') || {}).alt || ''; lb.classList.add('open');
+    openLB([f.dataset.full], 0, (f.querySelector('img') || {}).alt || '');
   });
   const close = () => lb.classList.remove('open');
   lb.addEventListener('click', close);
-  addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
+  addEventListener('keydown', e => { if (!lb.classList.contains('open')) return; if (e.key === 'Escape') close(); if (e.key === 'ArrowRight') step(1); if (e.key === 'ArrowLeft') step(-1); });
 }
 </script>
 </body>
