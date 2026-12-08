@@ -95,9 +95,10 @@ nav ul a{text-decoration:none;padding:10px 0;opacity:.75}nav ul a:hover{opacity:
 .k-webshow .shot img.off{opacity:0;transform:translateX(-6%)}
 .dots{transition:color .45s ease}
 .txt .kicker{transition:color .45s ease}
-.proj{color:var(--fg);padding-block:clamp(88px,11vw,150px)}
+.proj{color:var(--fg);padding-block:clamp(56px,7vw,100px)}
 .proj .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,6vw,80px);align-items:center}
 .proj.flip .txt{order:2}
+.proj.flip .wrap{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}
 .txt .kicker{color:var(--ac)}
 .txt h2{font-size:clamp(30px,3.2vw,44px);margin-bottom:8px}
 .txt .client{font-weight:500;opacity:.8;margin-bottom:18px}
@@ -131,14 +132,32 @@ nav ul a{text-decoration:none;padding:10px 0;opacity:.75}nav ul a:hover{opacity:
 .dots{display:flex;justify-content:center;gap:6px;margin-top:12px}
 .dots i{cursor:pointer;width:8px;height:8px;border-radius:50%;background:currentColor;opacity:.25;transition:opacity .3s}
 .dots i.on{opacity:.9}
-.workhead{padding:clamp(80px,10vw,130px) 0 clamp(8px,2vw,24px)}
+.workhead{padding:clamp(48px,7vw,100px) 0 clamp(0px,1vw,16px)}
 .workhead .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,6vw,80px);align-items:end}
 .workhead h2{font-size:clamp(36px,4.4vw,60px)}
 .workhead p{color:var(--muted);max-width:520px}
 @media (max-width:860px){
   .proj .wrap,.workhead .wrap{grid-template-columns:1fr}
   .proj.flip .txt{order:0}
-  .proj{padding-block:72px}
+  .proj.flip .wrap{grid-template-columns:1fr}
+  .proj{padding-block:44px}
+  .proj .wrap{gap:20px}
+}
+@media (max-width:560px){
+  .intro{min-height:0;padding-top:118px;padding-bottom:28px;gap:32px}
+  .proj{padding-block:36px}
+  .txt h2{font-size:26px;margin-bottom:4px}
+  .txt .client{margin-bottom:10px;font-size:15px}
+  .txt p{font-size:15.5px;line-height:1.55}
+  .chips{margin-top:14px;gap:6px}
+  .chips span{font-size:12px;padding:4px 10px}
+  .workhead{padding:44px 0 0}
+  .logos{padding-block:44px 28px}
+  .about{padding-bottom:48px}
+  .about h3{margin:24px 0 12px}
+  .svc{padding:16px 18px}
+  .svcs{gap:10px}
+  .photo{width:120px;margin-bottom:20px}
 }
 </style>
 <section class="workhead" id="work">
@@ -151,7 +170,7 @@ nav ul a{text-decoration:none;padding:10px 0;opacity:.75}nav ul a:hover{opacity:
 
 <!-- LOGOS -->
 <style>
-.logos{padding-block:clamp(88px,11vw,140px) clamp(40px,5vw,64px)}
+.logos{padding-block:clamp(56px,7vw,100px) clamp(32px,4vw,56px)}
 .shead{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,6vw,80px);align-items:end;margin-bottom:40px}
 .shead h2{font-size:clamp(36px,4.4vw,60px)}
 .shead p{color:var(--muted);max-width:520px}
@@ -173,7 +192,7 @@ nav ul a{text-decoration:none;padding:10px 0;opacity:.75}nav ul a:hover{opacity:
 
 <!-- ABOUT -->
 <style>
-.about{padding-block:clamp(24px,3vw,40px) clamp(88px,11vw,140px)}
+.about{padding-block:clamp(24px,3vw,40px) clamp(56px,7vw,100px)}
 .about .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,6vw,80px);align-items:start}
 .photo{width:200px;aspect-ratio:4/5;border-radius:14px;overflow:hidden;background:#E9E5DF;box-shadow:0 22px 36px -24px rgba(0,0,0,.45);margin-bottom:28px}
 .photo img{width:100%;height:100%;object-fit:cover}
@@ -317,12 +336,13 @@ footer a{text-decoration:none}footer a:hover{color:var(--ink)}
     const L = Math.min(...pcs.map(q => q[2])), T = Math.min(...pcs.map(q => q[3]));
     const Rr = Math.max(...pcs.map(q => q[2] + q[4])), B = Math.max(...pcs.map(q => q[3] + tall(q)));
     const k = Math.min(96 / (Rr - L), 74 / (B - T), 1.15);
-    const ox = (100 - (Rr - L) * k) / 2, oy = (80 - (B - T) * k) / 2;
-    return pcs.map(q => [q[0], q[1], ox + (q[2] - L) * k, oy + (q[3] - T) * k, q[4] * k]);
+    const H = (B - T) * k + 6, ox = (100 - (Rr - L) * k) / 2, oy = 3;
+    const out = pcs.map(q => [q[0], q[1], ox + (q[2] - L) * k, oy + (q[3] - T) * k, q[4] * k, H]);
+    out.H = H; return out;
   };
-  const piece = ([kind, file, x, y, w], p) => {
+  const piece = ([kind, file, x, y, w, H], p) => {
     const src = `assets/work/${file}`, alt = esc(p.t);
-    const pos = `left:${x.toFixed(2)}%;top:${(y / 80 * 100).toFixed(2)}%;width:${w.toFixed(2)}%`;
+    const pos = `left:${x.toFixed(2)}%;top:${(y / H * 100).toFixed(2)}%;width:${w.toFixed(2)}%`;
     if (kind === 'web' && Array.isArray(file)) { const fs = file.map(x => 'assets/work/' + x); return `<figure class="pc k-web k-webshow" style="${pos}" data-web><div class="win"><div class="bar"><i></i><i></i><i></i><span class="dots">${fs.map((s, i) => `<b role="button" tabindex="0" aria-label="Show page ${i + 1}"></b>`).join('')}</span></div><div class="shot">${fs.map((s, i) => `<img src="${s}" alt="${alt} website, page ${i + 1} of ${fs.length}">`).join('')}</div></div></figure>`; }
     if (kind === 'web') return `<figure class="pc k-web" style="${pos}" data-full="${src}"><div class="win"><div class="bar"><i></i><i></i><i></i></div><div class="shot"><img src="${src}" alt="${alt} website" loading="lazy"></div></div></figure>`;
     if (kind === 'phone') return `<figure class="pc k-phone" style="${pos}" data-phone><div class="phone"><div class="screen">${SCREENS.map((s, i) => `<img src="${s}" alt="${alt}, screen ${i + 1} of 6">`).join('')}</div></div><div class="dots">${SCREENS.map((s, i) => `<i role="button" tabindex="0" aria-label="Show screen ${i + 1}"></i>`).join('')}</div></figure>`;
@@ -333,7 +353,7 @@ document.getElementById('projects').innerHTML = P.map((p, i) => {
     return `<section class="proj${i % 2 ? ' flip' : ''}">
       <div class="wrap">
         <div class="txt rv"><span class="kicker">${esc(p.k)}</span><h2>${esc(p.t)}</h2><div class="client">${esc(p.c)}</div><p>${esc(p.d)}</p><div class="chips">${p.g.map(t => `<span>${esc(t)}</span>`).join('')}</div></div>
-        <div class="stage">${fit(p.pcs).map(x => piece(x, p)).join('')}</div>
+        ${(f => `<div class="stage" style="aspect-ratio:100/${f.H.toFixed(2)}">${f.map(x => piece(x, p)).join('')}</div>`)(fit(p.pcs))}
       </div></section>`;
   }).join('');
 
