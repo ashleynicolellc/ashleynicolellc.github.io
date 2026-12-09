@@ -22,6 +22,7 @@ body{background:var(--paper);color:var(--ink);font:400 17px/1.6 var(--body);-web
 img{display:block;max-width:100%}a{color:inherit}
 h1,h2,h3{font-family:var(--head);font-weight:500;letter-spacing:-.025em;line-height:1.08;text-wrap:balance}
 .wrap{max-width:var(--max);margin-inline:auto;padding-inline:var(--gut)}
+.workhead h2::after,.shead h2::after,.about h2::after{content:"";display:block;width:72px;height:8px;border-radius:2px;background:var(--blue);margin-top:18px}
 .kicker{display:block;font-size:14px;font-weight:600;letter-spacing:.01em;color:var(--blue);margin-bottom:14px}
 .btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 24px;border-radius:999px;background:var(--ink);color:var(--paper);text-decoration:none;font-weight:600;font-size:15px;transition:transform .3s var(--ease)}
 .btn:hover{transform:translateY(-2px)}.btn.alt{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
@@ -103,6 +104,8 @@ nav ul a{text-decoration:none;padding:10px 0;opacity:.75}nav ul a:hover{opacity:
 .txt h2{font-size:clamp(30px,3.2vw,44px);margin-bottom:8px}
 .txt .client{font-weight:500;opacity:.8;margin-bottom:18px}
 .txt p{opacity:.82;max-width:440px}
+.myrole{display:inline-flex;align-items:center;gap:8px;margin:-6px 0 16px;font-size:14px;font-weight:600}
+.myrole span{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;padding:3px 8px;border-radius:3px;box-shadow:inset 0 0 0 1.5px var(--ac);color:var(--ac)}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
 .chips span{font-size:13px;font-weight:500;padding:5px 12px;border-radius:99px;box-shadow:inset 0 0 0 1px currentColor;opacity:.8}
 /* stage: a 5:4 board; every piece is placed by left / top / width in board units */
@@ -151,7 +154,8 @@ nav ul a{text-decoration:none;padding:10px 0;opacity:.75}nav ul a:hover{opacity:
   .txt p{font-size:15.5px;line-height:1.55}
   .chips{margin-top:14px;gap:6px}
   .chips span{font-size:12px;padding:4px 10px}
-  .workhead{padding:44px 0 0}
+  .workhead{padding:48px 0 8px}
+  .workhead h2{font-size:38px}
   .logos{padding-block:44px 28px}
   .about{padding-bottom:48px}
   .about h3{margin:24px 0 12px}
@@ -284,47 +288,47 @@ footer a{text-decoration:none}footer a:hover{color:var(--ink)}
   /* Projects. Each piece: [kind, file, left, top, width] on a 100 x 80 board (all in board-width units).
      kinds: flat (print file), cut (background already removed), photo, web (browser window), phone, inset (framed art), card (logo on white) */
   const P = [
-    {t:'Patient education', c:'TeleWellnessMD®', k:'Healthcare marketing', d:'A tri-fold brochure and a patient resource guide that explain the consultation process and available therapies in plain, compliant language.', g:['Tri-fold','Resource guide'], bg:'#DCEEF6', fg:'#0E2A47', ac:'#1677A8',
+    {t:'Patient education', r:'Marketing Director', c:'TeleWellnessMD®', k:'Healthcare marketing', d:'A tri-fold brochure and a patient resource guide that explain the consultation process and available therapies in plain, compliant language.', g:['Tri-fold','Resource guide'], bg:'#DCEEF6', fg:'#0E2A47', ac:'#1677A8',
       pcs:[['cut','twmd-trifold.webp',0,0,72,1.708],['flat','twmd-resource.jpg',62,12,34,.762]]},
-    {t:'Salt for Life', c:'Salt Therapy Association · STAcon LIVE 2023', k:'Event program & editorial layout', d:'A 28-page conference program with a photo-collage cover, speaker bios, the full itinerary, membership and education pages, and sponsor spreads, all in one consistent layout system.', g:['Program','Editorial','28 pages'], bg:'#E2F0F4', fg:'#0B3F50', ac:'#1A86A3',
+    {t:'Salt for Life', r:'Creative Director, Ashley Nicole LLC', c:'Salt Therapy Association · STAcon LIVE 2023', k:'Event program & editorial layout', d:'A 28-page conference program with a photo-collage cover, speaker bios, the full itinerary, membership and education pages, and sponsor spreads, all in one consistent layout system.', g:['Program','Editorial','28 pages'], bg:'#E2F0F4', fg:'#0B3F50', ac:'#1A86A3',
       pcs:[['cut','sta-book.webp',0,0,100,1.98]]},
-    {t:'NSU Florida', c:'Autism Institute & ONE NSU', k:'Print collateral', d:'A one-page overview of three early-learning programs at the Autism Institute, plus a save-the-date postcard celebrating the university\'s 60th anniversary.', g:['Flyer','Postcard'], bg:'#E6ECF8', fg:'#1F3A6E', ac:'#2C5FB0',
+    {t:'NSU Florida', r:'Graphic Designer II', c:'Autism Institute & ONE NSU', k:'Print collateral', d:'A one-page overview of three early-learning programs at the Autism Institute, plus a save-the-date postcard celebrating the university\'s 60th anniversary.', g:['Flyer','Postcard'], bg:'#E6ECF8', fg:'#1F3A6E', ac:'#2C5FB0',
       pcs:[['flat','nsu-autism.webp',0,0,40,.772],['flat','nsu-one.jpg',34,24,58,1.501]]},
-    {t:'Partner & direct mail', c:'TeleWellnessMD®', k:'Healthcare marketing', d:'Partner one-sheets for chiropractic practices, plus direct-mail and event postcards, all designed with compliance in mind.', g:['One-sheets','Postcards'], bg:'#DDE2EC', fg:'#16264A', ac:'#2D569A',
+    {t:'Partner & direct mail', r:'Marketing Director', c:'TeleWellnessMD®', k:'Healthcare marketing', d:'Partner one-sheets for chiropractic practices, plus direct-mail and event postcards, all designed with compliance in mind.', g:['One-sheets','Postcards'], bg:'#DDE2EC', fg:'#16264A', ac:'#2D569A',
       pcs:[['cut','twmd-chiro.webp',16,0,64,1.521],['cut','twmd-why-v1.webp',0,28,28,.747],['cut','twmd-why-v2.webp',68,28,28,.749]]},
-    {t:'Patient sign-up experience', c:'TeleWellnessMD®', k:'UX & UI design', d:'A step-by-step mobile flow that takes new patients from picking their goals to booking a consultation, plus a printable guide that walks through the same steps.', g:['Mobile screens','User flow','Printed guide'], bg:'#DDEBEE', fg:'#12333C', ac:'#2A7F90',
+    {t:'Patient sign-up experience', r:'Marketing Director', c:'TeleWellnessMD®', k:'UX & UI design', d:'A step-by-step mobile flow that takes new patients from picking their goals to booking a consultation, plus a printable guide that walks through the same steps.', g:['Mobile screens','User flow','Printed guide'], bg:'#DDEBEE', fg:'#12333C', ac:'#2A7F90',
       pcs:[['flat','twmd-guide-flat.jpg',27,0,48,.773],['phone','',0,4,31]]},
-    {t:'Vacation rental booking sites', c:'Smoky Escape Cabins & Sunrise Bay Properties', k:'Web design', d:'Two vacation rental websites with booking search built right into the home page, one in the Smoky Mountains and one on the Gulf Coast.', g:['Websites','Booking search'], bg:'#DDE9DE', fg:'#1D3425', ac:'#3F7A55',
+    {t:'Vacation rental booking sites', r:'Creative Director, Ashley Nicole LLC', c:'Smoky Escape Cabins & Sunrise Bay Properties', k:'Web design', d:'Two vacation rental websites with booking search built right into the home page, one in the Smoky Mountains and one on the Gulf Coast.', g:['Websites','Booking search'], bg:'#DDE9DE', fg:'#1D3425', ac:'#3F7A55',
       pcs:[['web',['smoky-site.jpg','smoky-2.jpg','smoky-3.jpg'],0,0,62],['web',['sunrise-site.jpg','sunrise-6.jpg','sunrise-5.jpg','sunrise-3.jpg','sunrise-4.jpg'],36,24,60]]},
-    {t:'The Genetics Lab', c:'Genetic testing', k:'Healthcare print', d:'A QR direct-mail postcard, a two-sided rack card and a tall infographic that explain medication and genetic testing in a friendly, easy-to-read way.', g:['Postcard','Rack card','Infographic'], bg:'#F0E8D2', fg:'#2B2610', ac:'#0B6A72',
+    {t:'The Genetics Lab', r:'Co-Owner & Chief Marketing Officer', c:'Genetic testing', k:'Healthcare print', d:'A QR direct-mail postcard, a two-sided rack card and a tall infographic that explain medication and genetic testing in a friendly, easy-to-read way.', g:['Postcard','Rack card','Infographic'], bg:'#F0E8D2', fg:'#2B2610', ac:'#0B6A72',
       pcs:[['cut','genetics-rackcard.webp',22,0,50,.938],['cut','genetics-postcards.webp',0,20,30,.656],['flat','genetics-infographic.jpg',70,18,26,.6]]},
-    {t:'Sky Consulting', c:'Fuel islands & canopies', k:'Print, paid social & canopy design', d:'Cheerful, mascot-led rack cards, a paid social ad, and a canopy rebrand mockup for a contractor that builds and repairs fuel islands and canopies across the lower 48 states.', g:['Rack cards','Paid social','Canopy design'], bg:'#FFE38A', fg:'#1C2A4E', ac:'#B5520B',
+    {t:'Sky Consulting', r:'Creative Director, Ashley Nicole LLC', c:'Fuel islands & canopies', k:'Print, paid social & canopy design', d:'Cheerful, mascot-led rack cards, a paid social ad, and a canopy rebrand mockup for a contractor that builds and repairs fuel islands and canopies across the lower 48 states.', g:['Rack cards','Paid social','Canopy design'], bg:'#FFE38A', fg:'#1C2A4E', ac:'#B5520B',
       pcs:[['photo','sky-canopy.jpg',20,0,56,1.333],['cut','sky-flats.webp',0,22,38,.925],['photo','sky-ad.jpg',70,22,26,.682]]},
-    {t:'Cryntel', c:'Butcher block countertops', k:'Product flyer', d:'A two-sided product flyer with warm photography, wood swatches and quick-scan feature callouts.', g:['Flyer'], bg:'#EFE3D3', fg:'#3A2A1C', ac:'#A0642B',
+    {t:'Cryntel', r:'Creative Director, Ashley Nicole LLC', c:'Butcher block countertops', k:'Product flyer', d:'A two-sided product flyer with warm photography, wood swatches and quick-scan feature callouts.', g:['Flyer'], bg:'#EFE3D3', fg:'#3A2A1C', ac:'#A0642B',
       pcs:[['cut','cryntel.webp',0,0,100,1.643]]},
-    {t:'Earth Grown Soap Co.', c:'Handmade soap', k:'Logo & packaging', d:'A hand-drawn, beachy logo and the label bands that wrap each bar of soap.', g:['Logo','Labels'], bg:'#EEE6D6', fg:'#34322B', ac:'#5E7F4E',
+    {t:'Earth Grown Soap Co.', r:'Creative Director, Ashley Nicole LLC', c:'Handmade soap', k:'Logo & packaging', d:'A hand-drawn, beachy logo and the label bands that wrap each bar of soap.', g:['Logo','Labels'], bg:'#EEE6D6', fg:'#34322B', ac:'#5E7F4E',
       pcs:[['photo','earth-grown-soap.jpg',0,0,78,1.333],['card','../logos/earth-grown.png',52,46,40]]},
-    {t:'Divine Alchemy', c:'Landing page', k:'Web design', d:'A booking page for a private reading service. Elegant type, a warm photo and a clear pricing card help visitors know exactly what they are booking.', g:['Landing page','Booking'], bg:'#F3E1E6', fg:'#3F1124', ac:'#A3214F',
+    {t:'Divine Alchemy', r:'Creative Director, Ashley Nicole LLC', c:'Landing page', k:'Web design', d:'A booking page for a private reading service. Elegant type, a warm photo and a clear pricing card help visitors know exactly what they are booking.', g:['Landing page','Booking'], bg:'#F3E1E6', fg:'#3F1124', ac:'#A3214F',
       pcs:[['web','divine-hero.jpg',0,0,66],['web','divine-pricing.jpg',34,22,62]]},
-    {t:'Keyes Commercial & Residential', c:'Real estate', k:'Direct mail', d:'Mailers and flyers for commercial and residential real estate, including an industrial property mailer, a neighborhood listing mailer and a homebuyer assistance flyer.', g:['Mailers','Flyers'], bg:'#ECE2E5', fg:'#2A1520', ac:'#8A1F4E',
+    {t:'Keyes Commercial & Residential', r:'Creative Director, Ashley Nicole LLC', c:'Real estate', k:'Direct mail', d:'Mailers and flyers for commercial and residential real estate, including an industrial property mailer, a neighborhood listing mailer and a homebuyer assistance flyer.', g:['Mailers','Flyers'], bg:'#ECE2E5', fg:'#2A1520', ac:'#8A1F4E',
       pcs:[['flat','keyes-commercial.jpg',22,0,52,1.295],['flat','keyes-residential.jpg',0,30,44,1.295],['flat','keyes-heroes.jpg',52,32,46,1.546]]},
-    {t:'Tribe Sports Group', c:'Sports management', k:'Booklet design', d:'A bold red-and-black booklet that introduces the agency, its mission and its services.', g:['Booklet','Editorial layout','Logo'], bg:'#E6E6E6', fg:'#141414', ac:'#C8202E',
+    {t:'Tribe Sports Group', r:'Creative Director, Ashley Nicole LLC', c:'Sports management', k:'Booklet design', d:'A bold red-and-black booklet that introduces the agency, its mission and its services.', g:['Booklet','Editorial layout','Logo'], bg:'#E6E6E6', fg:'#141414', ac:'#C8202E',
       pcs:[['cut','tribe-book.webp',0,0,100,2.009]]},
-    {t:'Thompson Legal, P.A.', c:'Personal injury law', k:'Billboard & direct mail', d:'A roadside billboard and matching postcards for a personal injury firm, all designed to be read at a glance.', g:['Billboard','Postcards','Logo'], bg:'#7A1519', fg:'#FFF6F1', ac:'#FFC9C2',
+    {t:'Thompson Legal, P.A.', r:'Creative Director, Ashley Nicole LLC', c:'Personal injury law', k:'Billboard & direct mail', d:'A roadside billboard and matching postcards for a personal injury firm, all designed to be read at a glance.', g:['Billboard','Postcards','Logo'], bg:'#7A1519', fg:'#FFF6F1', ac:'#FFC9C2',
       pcs:[['photo','thompson-billboard.jpg',18,0,60,1.333],['cut','thompson-cards.webp',0,34,96,2.619]]},
-    {t:'For the Good of the Realm', c:'The Southwood Project presents Ivanhoe Brass', k:'Illustration & album art', d:'A bold, storybook-style album cover with hand-lettered type, a castle at sunset and two brass players front and center.', g:['Album cover','Illustration','Lettering'], bg:'#9E1E14', fg:'#FBEBC8', ac:'#F2B33D',
+    {t:'For the Good of the Realm', r:'Creative Director, Ashley Nicole LLC', c:'The Southwood Project presents Ivanhoe Brass', k:'Illustration & album art', d:'A bold, storybook-style album cover with hand-lettered type, a castle at sunset and two brass players front and center.', g:['Album cover','Illustration','Lettering'], bg:'#9E1E14', fg:'#FBEBC8', ac:'#F2B33D',
       pcs:[['photo','southwood-vinyl.jpg',0,0,86,1.5],['inset','southwood-album.jpg',64,30,32,1]]},
-    {t:'Van & Smith', c:'Medium-voltage equipment', k:'Website & line card', d:'A refreshed website for Florida\'s oldest medium-voltage representative agency, plus a line card covering the products they carry.', g:['Website','Line card'], bg:'#2A1F1F', fg:'#F7EFEF', ac:'#F0655F',
+    {t:'Van & Smith', r:'Creative Director, Ashley Nicole LLC', c:'Medium-voltage equipment', k:'Website & line card', d:'A refreshed website for Florida\'s oldest medium-voltage representative agency, plus a line card covering the products they carry.', g:['Website','Line card'], bg:'#2A1F1F', fg:'#F7EFEF', ac:'#F0655F',
       pcs:[['web','van-smith-site.jpg',0,0,62],['cut','vansmith-linecard.webp',36,24,60,1.526]]},
-    {t:'The Reset Experience', c:'Pride Strength Training × TeleWellnessMD®', k:'Event branding & presentation', d:'Everything for an invitation-only executive wellness evening: a briefing one-pager, two-sided invitations and the presentation deck shown on the big screen at the event.', g:['One-pager','Invitations','Presentation'], bg:'#16140F', fg:'#F1E9D8', ac:'#D4AF5A',
+    {t:'The Reset Experience', r:'Marketing Director', c:'Pride Strength Training × TeleWellnessMD®', k:'Event branding & presentation', d:'Everything for an invitation-only executive wellness evening: a briefing one-pager, two-sided invitations and the presentation deck shown on the big screen at the event.', g:['One-pager','Invitations','Presentation'], bg:'#16140F', fg:'#F1E9D8', ac:'#D4AF5A',
       pcs:[['cut','pride-reset.webp',0,0,76,1.483],['photo','pride-stage.jpg',64,6,34,.712]]},
-    {t:'Lou Lacy', c:'Sherwood "Buck" Griscom', k:'Book cover design', d:'A cover for a true-crime novel about a Miami Beach detective, with shattered glass, police lights and bold caution-tape type.', g:['Book cover'], bg:'#151515', fg:'#F3F3F3', ac:'#F2DC2E',
+    {t:'Lou Lacy', r:'Creative Director, Ashley Nicole LLC', c:'Sherwood "Buck" Griscom', k:'Book cover design', d:'A cover for a true-crime novel about a Miami Beach detective, with shattered glass, police lights and bold caution-tape type.', g:['Book cover'], bg:'#151515', fg:'#F3F3F3', ac:'#F2DC2E',
       pcs:[['plain','lou-lacy.jpg',0,0,50,.667]]},
-    {t:'Verdosome', c:'Genetic testing', k:'Branding, web, UX & packaging', d:'A complete brand for a genetics company: the logo and website, a customer portal for tracking kits and results, and a DNA test kit canister.', g:['Branding','Website','UX design','Packaging'], bg:'#1F2640', fg:'#EEF0F7', ac:'#8FB8FF',
+    {t:'Verdosome', r:'Co-Owner & Chief Marketing Officer', c:'Genetic testing', k:'Branding, web, UX & packaging', d:'A complete brand for a genetics company: the logo and website, a customer portal for tracking kits and results, and a DNA test kit canister.', g:['Branding','Website','UX design','Packaging'], bg:'#1F2640', fg:'#EEF0F7', ac:'#8FB8FF',
       pcs:[['web','verdosome-web.jpg',14,0,60],['cut','verdosome-portal.webp',40,25,58,1.448],['cut','verdosome-kit.webp',0,20,18,.428]]},
-    {t:'National Coral Reef Institute', c:'NSU Florida', k:'Signage & print', d:'Sponsor signs made for outdoor coral nursery tanks, plus a two-sided insert that turns detailed research into something easy to scan.', g:['Signage','Insert','Editorial layout'], bg:'#0F4A70', fg:'#EAF5FA', ac:'#7FD6EA',
+    {t:'National Coral Reef Institute', r:'Graphic Designer II', c:'NSU Florida', k:'Signage & print', d:'Sponsor signs made for outdoor coral nursery tanks, plus a two-sided insert that turns detailed research into something easy to scan.', g:['Signage','Insert','Editorial layout'], bg:'#0F4A70', fg:'#EAF5FA', ac:'#7FD6EA',
       pcs:[['photo','ncri-sponsor.jpg',6,0,86,2.671],['flat','ncri-page1.jpg',10,22,30,.773],['flat','ncri-page2.jpg',58,24,30,.773]]},
-    {t:'Southwest Ranches Compound', c:'Keyes · Luxury property', k:'Listing presentation', d:'A presentation for a luxury estate listing, covering the executive summary, property overview, development vision and investment highlights.', g:['Presentation','Real estate'], bg:'#0F3B33', fg:'#EEF4EF', ac:'#D2BC84',
+    {t:'Southwest Ranches Compound', r:'Creative Director, Ashley Nicole LLC', c:'Keyes · Luxury property', k:'Listing presentation', d:'A presentation for a luxury estate listing, covering the executive summary, property overview, development vision and investment highlights.', g:['Presentation','Real estate'], bg:'#0F3B33', fg:'#EEF4EF', ac:'#D2BC84',
       pcs:[['flat','sw-1.jpg',16,0,62,1.778],['flat','sw-4.jpg',0,28,46,1.777],['flat','sw-6.jpg',50,30,46,1.777]]},
   ];
 
@@ -352,7 +356,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--ink)}
 document.getElementById('projects').innerHTML = P.map((p, i) => {
     return `<section class="proj${i % 2 ? ' flip' : ''}">
       <div class="wrap">
-        <div class="txt rv"><span class="kicker">${esc(p.k)}</span><h2>${esc(p.t)}</h2><div class="client">${esc(p.c)}</div><p>${esc(p.d)}</p><div class="chips">${p.g.map(t => `<span>${esc(t)}</span>`).join('')}</div></div>
+        <div class="txt rv"><span class="kicker">${esc(p.k)}</span><h2>${esc(p.t)}</h2><div class="client">${esc(p.c)}</div>${p.r ? `<div class="myrole"><span>My role</span>${esc(p.r)}</div>` : ''}<p>${esc(p.d)}</p><div class="chips">${p.g.map(t => `<span>${esc(t)}</span>`).join('')}</div></div>
         ${(f => `<div class="stage" style="aspect-ratio:100/${f.H.toFixed(2)}">${f.map(x => piece(x, p)).join('')}</div>`)(fit(p.pcs))}
       </div></section>`;
   }).join('');
